@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DOI - Resumo | Operações de Conhecimento</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(rgba(20, 30, 20, 0.92), rgba(20, 30, 20, 0.88)),
+                  url('https://www.shutterstock.com/image-vector/seamless-military-camouflage-pattern-dark-260nw-2607782675.jpg') center/cover fixed;
+      color: #e0e0e0;
+      font-family: 'Roboto Condensed', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 15, 10, 0.85);
+      border-bottom: 3px solid #4a6f3b;
+      padding: 1.5rem 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+    }
+
+    .logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 3.8rem;
+      color: #a8c686;
+      letter-spacing: 6px;
+      text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      margin-bottom: 0.3rem;
+    }
+
+    .slogan {
+      font-size: 1.3rem;
+      color: #8a9a6e;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      margin: 1.5rem 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      color: #d0d8c0;
+      text-decoration: none;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 0.6rem 1.4rem;
+      border: 2px solid #4a6f3b;
+      border-radius: 4px;
+      background: rgba(30, 50, 30, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+      background: #4a6f3b;
+      color: #111;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(74,111,59,0.5);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      margin-bottom: 5rem;
+      background: rgba(15, 25, 15, 0.75);
+      border: 1px solid #3a5a2c;
+      border-radius: 8px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 3.2rem;
+      color: #a8c686;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 4px #000;
+      border-bottom: 3px solid #4a6f3b;
+      padding-bottom: 0.6rem;
+      letter-spacing: 3px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: rgba(25, 35, 25, 0.85);
+      border: 1px solid #556b44;
+      border-radius: 6px;
+      padding: 1.6rem;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(74,111,59,0.4);
+      border-color: #a8c686;
+    }
+
+    .card h3 {
+      color: #c8d8a0;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      color: #b0b8a0;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(10, 15, 10, 0.9);
+      border-top: 2px solid #4a6f3b;
+      color: #8a9a6e;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .logo { font-size: 2.8rem; }
+      nav ul { flex-direction: column; align-items: center; }
+      h2 { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">DOI-RESUMO</div>
+    <div class="slogan">INTELIGÊNCIA | SÍNTESE | OPERAÇÕES DO CONHECIMENTO</div>
+
+    <nav>
+      <ul>
+        <li><a href="#alimentacao">Alimentação</a></li>
+        <li><a href="#exercicios">Exercícios Físicos</a></li>
+        <li><a href="#tecnologia">Tecnologia</a></li>
+        <li><a href="#saude">Saúde Mental</a></li>
+        <li><a href="#taticas">Táticas & Estratégia</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="alimentacao">
+      <h2>ALIMENTAÇÃO</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Protocolo de Campo – Ração de Combate</h3>
+          <p>Macronutrientes otimizados para missões longas: 40/40/20 (carb/prot/gord). Suplementação com creatina e eletrólitos.</p>
+        </div>
+        <div class="card">
+          <h3>Nutrição Pré-Treino Tática</h3>
+          <p>Carboidratos de baixo IG + 20-30g proteína 90 min antes. Evitar picos de insulina em operação.</p>
+        </div>
+        <div class="card">
+          <h3>Resumo Paper – Cetogênica Militar</h3>
+          <p>Estudos recentes mostram manutenção de performance cognitiva em déficit calórico prolongado.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="exercicios">
+      <h2>EXERCÍCIOS FÍSICOS</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Treinamento Funcional Operator</h3>
+          <p>Circuito: burpees, kettlebell swing, pull-ups, farmer carry. 5 rodadas – mínimo equipamento.</p>
+        </div>
+        <div class="card">
+          <h3>Protocolo ruck march</h3>
+          <p>20-40 kg, 8-15 km, ritmo 4-5 km/h. Foco em postura e respiração tática.</p>
+        </div>
+        <div class="card">
+          <h3>Recuperação Ativa</h3>
+          <p>Mobilidade + yoga tática 20 min/dia. Reduz risco de lesão em 37% (meta-análise 2024).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tecnologia">
+      <h2>TECNOLOGIA</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>DOI – Resumo Automatizado</h3>
+          <p>LLMs fine-tuned em português para extrair takeaways de papers em < 60 segundos.</p>
+        </div>
+        <div class="card">
+          <h3>Gadgets de Campo 2025</h3>
+          <p>Smartwatches com SpO2 + altímetro barométrico + modo stealth (sem luz).</p>
+        </div>
+        <div class="card">
+          <h3>Cibersegurança Pessoal</h3>
+          <p>OPSEC: 2FA, VPN sempre on, compartimentalização de dispositivos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adicione mais seções conforme necessário -->
+
+  </main>
+
+  <footer>
+    <p>DOI-resumo © 2026 • Operacionalizando o Conhecimento • Mato Grosso, Brasil</p>
+  </footer>
+
+  <script>
+    // Smooth scroll nos links de navegação
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
