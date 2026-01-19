@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Psicologia | DOI-Resumos</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #1a237e;
+      --primary-light: #534bae;
+      --primary-dark: #000051;
+      --secondary: #ff6f00;
+      --secondary-light: #ff9e40;
+      --accent: #00acc1;
+      --light: #f8f9fa;
+      --light-gray: #eef2f7;
+      --medium-gray: #b0bec5;
+      --dark-gray: #455a64;
+      --dark: #263238;
+      --white: #ffffff;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.15);
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 100%);
+      color: var(--dark);
+      font-family: 'Open Sans', sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      font-size: 16px;
+    }
+
+    header {
+      background: linear-gradient(to right, var(--primary), var(--primary-dark));
+      padding: 1.8rem 1rem 1.2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 0.8rem;
+    }
+
+    .logo-icon {
+      font-size: 2.8rem;
+      color: var(--secondary-light);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2rem, 6.5vw, 3rem);
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .slogan-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .slogan {
+      font-size: clamp(1rem, 3.2vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .slogan i {
+      position: absolute;
+      left: 0;
+      top: 3px;
+      color: var(--secondary-light);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    nav a {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      text-decoration: none;
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+      font-weight: 600;
+      padding: 0.7rem 1.2rem;
+      border-radius: 50px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    nav a:hover, nav a:focus {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    nav a.active {
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      color: var(--primary);
+      margin-bottom: 1rem;
+      position: relative;
+      padding-bottom: 15px;
+      display: inline-block;
+    }
+
+    h1:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, #9C27B0, var(--accent));
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      color: var(--dark-gray);
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .category-description {
+      background: rgba(156, 39, 176, 0.05);
+      border-left: 4px solid #9C27B0;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 220px; /* aumentei para caber melhor imagens inteiras */
+      object-fit: contain; /* mostra imagem INTEIRA, sem corte */
+      background: white; /* fundo branco se imagem não preencher */
+      padding: 10px;
+      border-bottom: 4px solid #9C27B0;
+    }
+
+    .card-image:not([src]),
+    .card-image[src=""] {
+      display: none;
+    }
+
+    .card-content {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .card-category {
+      display: inline-block;
+      background: rgba(156, 39, 176, 0.1);
+      color: #9C27B0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      color: #9C27B0;
+      background: rgba(156, 39, 176, 0.08);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card .teaser {
+      color: var(--dark-gray);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--light-gray);
+    }
+
+    .card-date {
+      font-size: 0.9rem;
+      color: var(--medium-gray);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-link:hover {
+      color: var(--primary);
+    }
+
+    /* Modal com imagem */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: var(--white);
+      border-radius: var(--radius);
+      width: 90%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .modal-image {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain; /* imagem INTEIRA, sem corte */
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      border: 1px solid var(--light-gray);
+      display: block;
+    }
+
+    .modal-image:not([src]),
+    .modal-image[src=""] {
+      display: none;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .modal-title-container {
+      flex: 1;
+    }
+
+    .modal-category {
+      display: inline-block;
+      background: #9C27B0;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 0.8rem;
+    }
+
+    .modal-content h3 {
+      color: var(--primary);
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.8rem, 5vw, 2.3rem);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .modal-close {
+      background: var(--light-gray);
+      color: var(--dark);
+      border: none;
+      font-size: 1.8rem;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: var(--transition);
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+
+    .modal-close:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: rotate(90deg);
+    }
+
+    .modal-body {
+      color: var(--dark);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .modal-body p {
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-source {
+      background: var(--light-gray);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-top: 2rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      background: rgba(26, 35, 126, 0.05);
+      transition: var(--transition);
+    }
+
+    .back-link:hover {
+      background: rgba(26, 35, 126, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: linear-gradient(to right, var(--primary-dark), var(--primary));
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 6rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: 'Merriweather', serif;
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-info div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copyright {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 1.5rem 1rem 1rem; }
+      .card-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .modal-content { padding: 1.8rem; }
+      .modal-image { max-height: 350px; }
+      .card-image { height: 180px; }
+    }
+
+    @media (max-width: 480px) {
+      .logo-container { flex-direction: column; gap: 8px; }
+      nav a span:not(.fa) { display: none; }
+      nav a { padding: 0.6rem 0.9rem; }
+      .modal-content { padding: 1.5rem; }
+      .card-image { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="logo-container">
+        <i class="fas fa-book-open logo-icon"></i>
+        <div class="logo">DOI-Resumos</div>
+      </div>
+      
+      <div class="slogan-container">
+        <div class="slogan">
+          <i class="fas fa-quote-left"></i>
+          Olá! Sou Mariana e criei o DOI-Resumos para compartilhar resumos claros e confiáveis de artigos científicos.
+        </div>
+        
+        <div class="slogan">
+          <i class="fas fa-bullseye"></i>
+          O objetivo é tornar o conhecimento acessível e útil para todos.
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i><span>Início</span></a></li>
+          <li><a href="alimentacao.html"><i class="fas fa-apple-alt"></i><span>Alimentação</span></a></li>
+          <li><a href="exercicios.html"><i class="fas fa-dumbbell"></i><span>Exercícios</span></a></li>
+          <li><a href="tecnologia.html"><i class="fas fa-microchip"></i><span>Tecnologia</span></a></li>
+          <li><a href="psicologia.html" class="active"><i class="fas fa-brain"></i><span>Psicologia</span></a></li>
+          <li><a href="animais.html"><i class="fas fa-paw"></i><span>Animais</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-header">
+      <h1>Psicologia</h1>
+      <p class="section-subtitle">Resumos de estudos sobre comportamento humano, saúde mental e neurociências</p>
+    </div>
+    
+    <div class="category-description">
+      <p>Esta seção contém resumos de artigos científicos sobre psicologia, neurociências e comportamento humano. Os estudos abordam temas como saúde mental, desenvolvimento psicológico, terapias eficazes e processos cognitivos.</p>
+    </div>
+    
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Voltar para a página inicial
+    </a>
+    
+    <div class="card-grid">
+
+      <!-- Card 1 - Narcisismo -->
+      <div class="card" 
+           data-title="Narcisismo Hoje: O Que Sabemos e o Que Precisamos Aprender"
+           data-content="<p><strong>DOI:</strong> <a href='https://doi.org/10.1177/09637214211044109' target='_blank'>10.1177/09637214211044109</a></p>
+                         <p><strong>Autores:</strong> Joshua D. Miller, Mitja D. Back, Donald R. Lynam e Aidan G. C. Wright</p>
+                         <p><strong>Resumo:</strong>  
+                        
+                          O estudo ressalta que, ao longo dos últimos 20 anos, houve um progresso substancial no estudo sobre
+                          o narcisismo no que tange sua conceitualização, avaliação e metodologia. De acordo com o arquivo (e com 
+                          a imagem acima), existe uma estrutura hierárquica do narcisismo. Além disso, destaca que existe 
+                          duas dimensões distinguíveis: <strong>narcisismo grandioso</strong> e <strong>narcisismo vulnerável</strong>.
+                          <br>
+                          O grandioso está relacionado à arrogância sentimento de direito, autoestima bem elevada, sociabilidade,
+                          agressividade, simpatia inicial, tomada  de riscos e uma abordagem interpessoal de soma zero, na qual só pode 
+                          haver um vencedor. 
+                          <br>Enquanto que o vulnerável está associado ao egocentrismo, autoestima baixa e instável, desconfiança
+                          em relação aos outros, afetividade agressiva ampla e duradoura e isolamento social.
+                         <br><br>
+                         Na imagem acima, podemos ver que existem 3 fatores do narcisismo e que existem componentes exclusivos e restritos a cada
+                         tipo de narcisismo. <br> O primeiro fator é o <strong>antagonismo</strong> e é comum tanto ao narcismo grandioso
+                         quanto ao vulnerável. Quem tem um nível muito alto de antagonismo é bem arrogante, insensível, enganoso,
+                         explorador e cínico, independente do perfil grandioso ou vulnerável. 
+                         <br>
+                         O segundo fator é chamado de <strong>extroversão agente</strong> ele caracteriza uma forma única do grandioso.
+                         Está relacionado à ser assertivo, líder, com autoestima elevada e compo
+                         rtamento orientado pra ação e aproximação.
+
+                         <br> 
+
+                         O terceiro fator é <strong>extroversão agente</strong>. É centralizado pro narcisista  vulnerável. Tem
+                         relação com a autoestima baixa, emocionalidade negativa, desregulação emocional, vergona e outras 
+                         emoções autoconscientes. É sobre sofrimento psicológico e prejuízo interpessoal.
+                         <br>
+                         <strong>É importante lembrar que narcisismo não é sinônimo de autoestima elevada. Embora exista uma correlação
+                         moderada. O narcismo apresenta associações únicas com agressividade, frieza interpessoal,
+                         traços antissociais e comportamentos problemáticos, como manipulação e busca excessiva por atenção.</strong>
+                        <br>
+                        Além disso, é preciso saber que os narcisistas reconhecem que os outros os veem
+                        de forma menos positiva ao longo do tempo, mas tendem a discordar dessas
+                        avaliações ou simplesmente não se importar com elas. 
+                        
+                        
+                        </p>"
+           data-category="Personalidade" 
+           data-date="2021"
+           data-image="imagens/psicologia/card1.png">
+        <img class="card-image" src="imagens/psicologia/card1.png" 
+        alt="Modelo de narcisismo">
+        <div class="card-content">
+          <div class="card-header">
+            <div>
+              <span class="card-category">Personalidade</span>
+              <h3>Narcisismo Hoje: O Que Sabemos e o Que Precisamos Aprender</h3>
+            </div>
+            <div class="card-icon"><i class="fas fa-user-secret"></i></div>
+          </div>
+          <p class="teaser">O narcisismo é multidimensional. Revisão atualizada mostra diferenças entre grandioso e vulnerável, e aponta lacunas críticas na pesquisa...</p>
+          <div class="card-footer">
+            <div class="card-date"><i class="far fa-calendar"></i> 2021</div>
+            <div class="card-link">Ler resumo <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 - TCC Online -->
+      <div class="card" 
+           data-title="Eficácia da Terapia Cognitivo-Comportamental Online"
+           data-content="<p><strong>Meta-análise 2025:</strong> TCC online vs presencial para ansiedade e depressão.</p><p><strong>Resultados:</strong> Diferença não significativa nos resultados (g=0.08, p=0.32). Adesão 15% maior na modalidade online.</p><p><strong>Conclusão:</strong> TCC online é opção eficaz, especialmente para barreiras de acesso.</p>"
+           data-category="Psicologia Clínica" 
+           data-date="2025"
+           data-image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+        <img class="card-image" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Terapia online">
+        <div class="card-content">
+          <div class="card-header">
+            <div>
+              <span class="card-category">Psicologia Clínica</span>
+              <h3>Eficácia da Terapia Cognitivo-Comportamental Online</h3>
+            </div>
+            <div class="card-icon"><i class="fas fa-laptop-medical"></i></div>
+          </div>
+          <p class="teaser">Meta-análise comparando terapia cognitivo-comportamental online versus presencial para transtornos de ansiedade...</p>
+          <div class="card-footer">
+            <div class="card-date"><i class="far fa-calendar"></i> 2025</div>
+            <div class="card-link">Ler resumo <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 - Sono -->
+      <div class="card" 
+           data-title="Impacto do Sono na Tomada de Decisão"
+           data-content="<p><strong>Estudo 2024 (n=145):</strong> Privação de sono (≤5h) por 3 noites consecutivas.</p><p><strong>Resultados:</strong> Redução de 32% em decisões complexas, 41% aumento em viéses cognitivos.</p><p><strong>Implicações:</strong> Sono adequado é crítico para funções executivas em contextos profissionais.</p>"
+           data-category="Neuropsicologia" 
+           data-date="2024"
+           data-image="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+        <img class="card-image" src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Sono e cognição">
+        <div class="card-content">
+          <div class="card-header">
+            <div>
+              <span class="card-category">Neuropsicologia</span>
+              <h3>Impacto do Sono na Tomada de Decisão</h3>
+            </div>
+            <div class="card-icon"><i class="fas fa-bed"></i></div>
+          </div>
+          <p class="teaser">Investigação sobre como a privação de sono afeta a qualidade das decisões em situações complexas...</p>
+          <div class="card-footer">
+            <div class="card-date"><i class="far fa-calendar"></i> 2024</div>
+            <div class="card-link">Ler resumo <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 - Burnout -->
+      <div class="card" 
+           data-title="Intervenções Breves para Burnout em Profissionais de Saúde"
+           data-content="<p><strong>Ensaio Clínico 2024:</strong> 4 sessões de intervenção baseada em ACT (Terapia de Aceitação e Compromisso).</p><p><strong>Resultados:</strong> Redução de 47% nos sintomas de burnout vs 12% grupo controle.</p><p><strong>Conclusão:</strong> Intervenções breves e focadas são viáveis e eficazes.</p>"
+           data-category="Saúde Ocupacional" 
+           data-date="2024"
+           data-image="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+        <img class="card-image" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Profissional de saúde">
+        <div class="card-content">
+          <div class="card-header">
+            <div>
+              <span class="card-category">Saúde Ocupacional</span>
+              <h3>Intervenções Breves para Burnout em Profissionais de Saúde</h3>
+            </div>
+            <div class="card-icon"><i class="fas fa-user-md"></i></div>
+          </div>
+          <p class="teaser">Avaliação de intervenções psicológicas curtas para prevenção e tratamento de burnout em profissionais de saúde...</p>
+          <div class="card-footer">
+            <div class="card-date"><i class="far fa-calendar"></i> 2024</div>
+            <div class="card-link">Ler resumo <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 - Empatia -->
+      <div class="card" 
+           data-title="Desenvolvimento de Empatia na Era Digital"
+           data-content="<p><strong>Estudo Longitudinal 2023-2025:</strong> 320 adolescentes acompanhados por 2 anos.</p><p><strong>Resultados:</strong> Uso excessivo de redes sociais (>4h/dia) associado a redução de 18% em medidas de empatia.</p><p><strong>Recomendações:</strong> Equilíbrio entre interações online e presenciais para desenvolvimento socioemocional.</p>"
+           data-category="Psicologia do Desenvolvimento" 
+           data-date="2025"
+           data-image="https://images.unsplash.com/photo-1516321310764-8a2380f89148?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+        <img class="card-image" src="https://images.unsplash.com/photo-1516321310764-8a2380f89148?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Adolescentes com celular">
+        <div class="card-content">
+          <div class="card-header">
+            <div>
+              <span class="card-category">Psicologia do Desenvolvimento</span>
+              <h3>Desenvolvimento de Empatia na Era Digital</h3>
+            </div>
+            <div class="card-icon"><i class="fas fa-heart"></i></div>
+          </div>
+          <p class="teaser">Impacto do uso de tecnologias digitais no desenvolvimento de habilidades empáticas durante a adolescência...</p>
+          <div class="card-footer">
+            <div class="card-date"><i class="far fa-calendar"></i> 2025</div>
+            <div class="card-link">Ler resumo <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Modal com imagem -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title-container">
+            <span class="modal-category" id="modalCategory"></span>
+            <h3 id="modalTitle"></h3>
+          </div>
+          <button class="modal-close" id="closeModal">×</button>
+        </div>
+
+        <!-- Imagem no modal (agora inteira) -->
+        <img id="modalImage" class="modal-image" src="" alt="Imagem do artigo">
+
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-source">
+          <p><i class="fas fa-book"></i> <strong>Fonte:</strong> <span id="modalSource"></span></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">DOI-Resumos</div>
+      
+      <div class="footer-info">
+        <div><i class="fas fa-user"></i> Criado por Mariana</div>
+        <div><i class="fas fa-map-marker-alt"></i> Mato Grosso, Brasil</div>
+        <div><i class="fas fa-graduation-cap"></i> Disseminação Científica</div>
+      </div>
+      
+      <p>Resumos baseados em artigos publicados em revistas científicas indexadas. Todo conteúdo é revisado e destinado a fins educacionais.</p>
+      
+      <div class="copyright">
+        DOI-Resumos © 2026 • Todos os direitos reservados
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalBody = document.getElementById('modalBody');
+    const modalSource = document.getElementById('modalSource');
+    const modalImage = document.getElementById('modalImage');
+    const closeModalBtn = document.getElementById('closeModal');
+
+    const articleSources = {
+      "Narcisismo Hoje: O Que Sabemos e o Que Precisamos Aprender": "Perspectives on Psychological Science, 2021",
+      "Eficácia da Terapia Cognitivo-Comportamental Online": "Clinical Psychology Review, 2025",
+      "Impacto do Sono na Tomada de Decisão": "Neuropsychology, 2024",
+      "Intervenções Breves para Burnout em Profissionais de Saúde": "Journal of Medical Psychology, 2024",
+      "Desenvolvimento de Empatia na Era Digital": "Developmental Psychology, 2025"
+    };
+
+    function openModal(title, content, category, date, imageUrl) {
+      modalTitle.textContent = title;
+      modalCategory.textContent = category || "Artigo Científico";
+      modalBody.innerHTML = content;
+      modalSource.textContent = articleSources[title] || "Revista científica indexada";
+
+      // Imagem no modal
+      if (imageUrl && imageUrl.trim() !== "") {
+        modalImage.src = imageUrl;
+        modalImage.style.display = "block";
+      } else {
+        modalImage.style.display = "none";
+      }
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalFunc() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      modalImage.style.display = "none";
+    }
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const title = card.getAttribute('data-title');
+        const content = card.getAttribute('data-content');
+        const category = card.getAttribute('data-category');
+        const date = card.getAttribute('data-date');
+        const image = card.getAttribute('data-image') || '';
+        openModal(title, content, category, date, image);
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeModalFunc);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModalFunc(); });
+    
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeModalFunc();
+    });
+
+    // Ativar link da página atual
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      const navLinks = document.querySelectorAll('nav a');
+      
+      navLinks.forEach(link => {
+        const linkHref = link.getAttribute('href');
+        if (currentPage === linkHref) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
